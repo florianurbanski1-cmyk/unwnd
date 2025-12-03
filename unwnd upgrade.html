@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNWND | Premium Digital Identity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #FFFFFF;
+            --white-soft: #FAFAFA;
+            --light-gray: #F0F0F0;
+            --medium-gray: #E0E0E0;
+            --dark-gray: #A0A0A0;
+            --charcoal: #2A2A2A;
+            --black: #111111;
+            --black-deep: #050505;
+            --accent: #1A1A1A;
+            --gold: #D4AF37;
+            --silver: #C0C0C0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--white-soft);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Premium Navigation */
+        .premium-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(224, 224, 224, 0.6);
+            z-index: 1000;
+            padding: 0 60px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            color: var(--black);
+            text-decoration: none;
+            position: relative;
+            padding-right: 30px;
+        }
+
+        .nav-logo::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 20px;
+            background-color: var(--medium-gray);
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--black);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--black);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-icon {
+            position: relative;
+            color: var(--charcoal);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--black);
+            color: var(--white);
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cta-button {
+            background-color: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .cta-button:hover {
+            background-color: var(--charcoal);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 60px 100px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--white-soft) 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(240, 240, 240, 0.3));
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--black);
+            letter-spacing: -0.5px;
+        }
+
+        .hero-title span {
+            font-weight: 400;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(212, 175, 55, 0.2);
+            z-index: -1;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--charcoal);
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Product Sections */
+        .section {
+            padding: 100px 60px;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 400;
+            color: var(--black);
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: var(--dark-gray);
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .section-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .tab {
+            background: none;
+            border: 1px solid var(--medium-gray);
+            padding: 10px 24px;
+            font-size: 13px;
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tab.active {
+            background-color: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .tab:hover:not(.active) {
+            border-color: var(--dark-gray);
+            color: var(--charcoal);
+        }
+
+        /* Premium Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--dark-gray);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--black);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .product-badge.gold {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+
+        .product-badge.silver {
+            background-color: var(--silver);
+            color: var(--black);
+        }
+
+        .product-image {
+            height: 200px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image i {
+            font-size: 70px;
+            color: var(--charcoal);
+            opacity: 0.7;
+        }
+
+        .product-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--black);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: var(--charcoal);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .product-features {
+            margin-bottom: 25px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: var(--dark-gray);
+        }
+
+        .feature i {
+            font-size: 12px;
+            color: var(--gold);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .product-price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--dark-gray);
+            margin-left: 5px;
+        }
+
+        .add-to-cart {
+            background-color: var(--white);
+            color: var(--black);
+            border: 1px solid var(--medium-gray);
+            padding: 12px 24px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        /* Premium Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 30px;
+            background-color: var(--white);
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--dark-gray);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            color: var(--black);
+            margin-bottom: 25px;
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 15px;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--white);
+            padding: 100px 60px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background-color: var(--white-soft);
+            border: 1px solid var(--medium-gray);
+            padding: 40px 30px;
+            border-radius: 4px;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            color: var(--charcoal);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+            font-size: 20px;
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 13px;
+            color: var(--dark-gray);
+        }
+
+        /* Support Section */
+        .support-section {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 100px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .support-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05));
+        }
+
+        .support-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .support-title {
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        .support-text {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .discord-button {
+            background-color: #5865F2;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 2px;
+        }
+
+        .discord-button:hover {
+            background-color: #4752c4;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--white-soft);
+            padding: 80px 60px 40px;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--black);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: var(--dark-gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: var(--dark-gray);
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--black);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .premium-nav {
+                padding: 0 30px;
+            }
+            
+            .section, .hero, .testimonials, .support-section, .footer {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-title {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .nav-center {
+                display: none;
+            }
+        }
+
+        /* Micro-Interactions */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-delay-1 { animation-delay: 0.1s; }
+        .stagger-delay-2 { animation-delay: 0.2s; }
+        .stagger-delay-3 { animation-delay: 0.3s; }
+        .stagger-delay-4 { animation-delay: 0.4s; }
+        .stagger-delay-5 { animation-delay: 0.5s; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--dark-gray);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--charcoal);
+        }
+    </style>
+</head>
+<body>
+    <!-- Premium Navigation -->
+    <nav class="premium-nav">
+        <a href="#" class="nav-logo">UNWND</a>
+        <div class="nav-center">
+            <a href="#discord" class="nav-link">Discord</a>
+            <a href="#roblox" class="nav-link">Roblox</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#testimonials" class="nav-link">Testimonials</a>
+            <a href="#support" class="nav-link">Support</a>
+        </div>
+        <div class="nav-actions">
+            <div class="cart-icon">
+                <i class="fas fa-shopping-bag"></i>
+                <div class="cart-count">0</div>
+            </div>
+            <button class="cta-button">Explore Collection</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-subtitle">Exclusive Digital Identity</span>
+            <h1 class="hero-title">Premium <span>Short-Name</span> Accounts for the Discerning Collector</h1>
+            <p class="hero-description">
+                UNWND curates the most exclusive collection of rare Discord and Roblox usernames. 
+                Each account is verified, secured, and delivered with full transfer protocol. 
+                Elevate your digital presence with a name that stands out.
+            </p>
+            <div class="stats-container">
+                <div class="stat">
+                    <div class="stat-number">2,500+</div>
+                    <div class="stat-label">Accounts Sold</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">99.7%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Premium Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discord Accounts Section -->
+    <section class="section" id="discord">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Discord Name Collection</h2>
+                <p class="section-subtitle">
+                    Rare and exclusive Discord usernames for collectors, influencers, and brands. 
+                    Each account includes full email access and secure transfer process.
+                </p>
+            </div>
+            <div class="section-tabs">
+                <button class="tab active" data-filter="all">All</button>
+                <button class="tab" data-filter="3char">3 Character</button>
+                <button class="tab" data-filter="4char">4 Character</button>
+                <button class="tab" data-filter="letter">Letter Only</button>
+            </div>
+        </div>
+        
+        <div class="products-grid">
+            <!-- 3 Character Discord -->
+            <div class="product-card fade-in stagger-delay-1">
+                <div class="product-badge gold pulse">Ultra Rare</div>
+                <div class="product-image">
+                    <i class="fab fa-discord"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Discord Account</div>
+                    <h3 class="product-name">3-Character Exclusive</h3>
+                    <p class="product-description">
+                        Extremely rare 3-character username. Less than 0.01% of Discord users own one. 
+                        Includes full email access and secure transfer protocol.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full Email Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Secure Transfer Protocol</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Lifetime Support</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€220<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="3-char-discord">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Character Discord -->
+            <div class="product-card fade-in stagger-delay-2">
+                <div class="product-badge">Premium</div>
+                <div class="product-image">
+                    <i class="fab fa-discord"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Discord Account</div>
+                    <h3 class="product-name">4-Character Premium</h3>
+                    <p class="product-description">
+                        Premium 4-character username. Clean, memorable, and highly sought after. 
+                        Perfect for personal branding and digital identity.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full Email Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Secure Transfer Protocol</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>1-Year Warranty</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€150<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="4-char-discord">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Letter Discord -->
+            <div class="product-card fade-in stagger-delay-3">
+                <div class="product-badge gold">Collector's</div>
+                <div class="product-image">
+                    <i class="fab fa-discord"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Discord Account</div>
+                    <h3 class="product-name">3-Letter Exclusive</h3>
+                    <p class="product-description">
+                        Letter-only 3-character username. The cleanest format available. 
+                        Includes verification documents and transfer insurance.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full Email Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Transfer Insurance</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Verification Documents</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€180<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="3-letter-discord">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Letter Discord -->
+            <div class="product-card fade-in stagger-delay-1">
+                <div class="product-badge silver">Popular</div>
+                <div class="product-image">
+                    <i class="fab fa-discord"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Discord Account</div>
+                    <h3 class="product-name">4-Letter Classic</h3>
+                    <p class="product-description">
+                        Clean 4-letter username. Perfect balance of availability and memorability. 
+                        Includes priority support and verification.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full Email Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Priority Support</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Verified Account</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€100<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="4-letter-discord">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discord Mid-Range -->
+            <div class="product-card fade-in stagger-delay-2">
+                <div class="product-image">
+                    <i class="fab fa-discord"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Discord Account</div>
+                    <h3 class="product-name">Short Name Standard</h3>
+                    <p class="product-description">
+                        Quality 5-6 character username. Great entry point to premium Discord names. 
+                        Includes secure transfer and basic support.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Email Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Secure Transfer</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>6-Month Support</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€50<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="short-discord">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discord Entry -->
+            <div class="product-card fade-in stagger-delay-3">
+                <div class="product-image">
+                    <i class="fab fa-discord"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Discord Account</div>
+                    <h3 class="product-name">Entry Level Name</h3>
+                    <p class="product-description">
+                        Affordable short username. Perfect for first-time buyers. 
+                        Basic transfer process with 30-day support included.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Email Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Basic Transfer</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>30-Day Support</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€10<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="entry-discord">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roblox Accounts Section -->
+    <section class="section" id="roblox">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Roblox Identity Collection</h2>
+                <p class="section-subtitle">
+                    Exclusive Roblox usernames for serious gamers and collectors. 
+                    Each account comes with full security transfer and verification.
+                </p>
+            </div>
+        </div>
+        
+        <div class="products-grid">
+            <!-- 3 Character Roblox -->
+            <div class="product-card fade-in stagger-delay-1">
+                <div class="product-badge gold">Ultra Rare</div>
+                <div class="product-image">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Roblox Account</div>
+                    <h3 class="product-name">3-Character Gaming</h3>
+                    <p class="product-description">
+                        Extremely rare 3-character Roblox username. The ultimate flex in the gaming community. 
+                        Includes full account security transfer.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full Account Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Security Transfer</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Lifetime Warranty</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€60<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="3-char-roblox">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Character Roblox -->
+            <div class="product-card fade-in stagger-delay-2">
+                <div class="product-badge">Premium</div>
+                <div class="product-image">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Roblox Account</div>
+                    <h3 class="product-name">4-Character Premium</h3>
+                    <p class="product-description">
+                        Premium 4-character Roblox username. Stand out in every game with a clean, 
+                        memorable identity. Full account control included.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full Account Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Security Transfer</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>1-Year Warranty</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€45<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="4-char-roblox">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Letter Roblox -->
+            <div class="product-card fade-in stagger-delay-3">
+                <div class="product-badge gold">Collector's</div>
+                <div class="product-image">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Roblox Account</div>
+                    <h3 class="product-name">3-Letter Exclusive</h3>
+                    <p class="product-description">
+                        Letter-only 3-character Roblox username. The cleanest format for serious gamers. 
+                        Includes verification and transfer protection.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full Account Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Transfer Protection</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Verified Account</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€55<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="3-letter-roblox">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Letter Roblox -->
+            <div class="product-card fade-in stagger-delay-1">
+                <div class="product-badge silver">Popular</div>
+                <div class="product-image">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Roblox Account</div>
+                    <h3 class="product-name">4-Letter Classic</h3>
+                    <p class="product-description">
+                        Clean 4-letter Roblox username. Perfect for gamers who want distinction. 
+                        Includes priority support and verification.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full Account Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Priority Support</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Verified Account</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€35<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="4-letter-roblox">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roblox Mid-Range -->
+            <div class="product-card fade-in stagger-delay-2">
+                <div class="product-image">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Roblox Account</div>
+                    <h3 class="product-name">Short Name Standard</h3>
+                    <p class="product-description">
+                        Quality 5-6 character Roblox username. Great entry to premium gaming identities. 
+                        Includes secure transfer and support.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Account Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Secure Transfer</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>6-Month Support</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€25<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="short-roblox">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roblox Entry -->
+            <div class="product-card fade-in stagger-delay-3">
+                <div class="product-image">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Roblox Account</div>
+                    <h3 class="product-name">Entry Level Gaming</h3>
+                    <p class="product-description">
+                        Affordable short Roblox username. Perfect for starting your premium collection. 
+                        Basic transfer with 30-day support.
+                    </p>
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Account Access</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Basic Transfer</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>30-Day Support</span>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">€10<span> +VAT</span></div>
+                        <button class="add-to-cart" data-product="entry-roblox">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Why Choose UNWND</h2>
+                <p class="section-subtitle">
+                    We provide more than just accounts - we deliver complete digital identity solutions 
+                    with unmatched security and support.
+                </p>
+            </div>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card fade-in stagger-delay-1">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="feature-title">Secure Transfer</h3>
+                <p class="feature-text">
+                    Every account transfer follows our proprietary security protocol, ensuring complete safety and privacy throughout the process.
+                </p>
+            </div>
+            
+            <div class="feature-card fade-in stagger-delay-2">
+                <div class="feature-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3 class="feature-title">Verified Authenticity</h3>
+                <p class="feature-text">
+                    Each account undergoes rigorous verification to confirm authenticity and ownership before listing.
+                </p>
+            </div>
+            
+            <div class="feature-card fade-in stagger-delay-3">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="feature-title">24/7 Premium Support</h3>
+                <p class="feature-text">
+                    Our dedicated support team is available around the clock to assist with any questions or concerns.
+                </p>
+            </div>
+            
+            <div class="feature-card fade-in stagger-delay-1">
+                <div class="feature-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3 class="feature-title">Transfer Warranty</h3>
+                <p class="feature-text">
+                    All accounts come with a comprehensive transfer warranty, protecting your investment.
+                </p>
+            </div>
+            
+            <div class="feature-card fade-in stagger-delay-2">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3 class="feature-title">Full Privacy</h3>
+                <p class="feature-text">
+                    We maintain complete confidentiality throughout all transactions, with no personal data logging.
+                </p>
+            </div>
+            
+            <div class="feature-card fade-in stagger-delay-3">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="feature-title">Instant Delivery</h3>
+                <p class="feature-text">
+                    Most accounts are delivered instantly after purchase, with rare exceptions taking up to 24 hours.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Client Experiences</h2>
+                <p class="section-subtitle">
+                    Trusted by thousands of collectors, influencers, and gaming enthusiasts worldwide.
+                </p>
+            </div>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in stagger-delay-1">
+                <p class="testimonial-text">
+                    "The 3-character Discord account I purchased was exactly as described. The transfer process was seamless and secure. UNWND delivers premium service."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="author-info">
+                        <h4>Marcus Chen</h4>
+                        <p>Digital Collector</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card fade-in stagger-delay-2">
+                <p class="testimonial-text">
+                    "As a streamer, my username is my brand. UNWND helped me secure the perfect 4-letter Roblox account. Professional service from start to finish."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="author-info">
+                        <h4>Sarah Johnson</h4>
+                        <p>Content Creator</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card fade-in stagger-delay-3">
+                <p class="testimonial-text">
+                    "I've purchased multiple accounts from UNWND over the years. Their verification process and customer support are unmatched in the industry."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="author-info">
+                        <h4>Alex Rivera</h4>
+                        <p>Account Collector</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="support-section" id="support">
+        <div class="support-content">
+            <h2 class="support-title">Premium Support & Community</h2>
+            <p class="support-text">
+                Join our exclusive Discord community for direct support, account showcases, 
+                and early access to new arrivals. Our team is always ready to assist you.
+            </p>
+            <a href="https://discord.gg/n7zHr555Xk" target="_blank" class="discord-button">
+                <i class="fab fa-discord"></i>
+                Join Support Discord
+            </a>
+            <p class="support-text" style="margin-top: 30px; font-size: 14px;">
+                Average response time: <strong>12 minutes</strong> • Online support agents: <strong>8</strong> • Community members: <strong>2,500+</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>UNWND</h3>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Process</a></li>
+                    <li><a href="#">Verification</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Collections</h3>
+                <ul class="footer-links">
+                    <li><a href="#discord">Discord Accounts</a></li>
+                    <li><a href="#roblox">Roblox Accounts</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Rare Finds</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#support">Discord Support</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Transfer Guide</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                    <li><a href="#">Warranty</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="copyright">
+                &copy; 2023 UNWND. All rights reserved. Premium digital identity services.
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="https://discord.gg/n7zHr555Xk" target="_blank" class="social-link"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cartCount = 0;
+        const cartCountElement = document.querySelector('.cart-count');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const product = this.getAttribute('data-product');
+                cartCount++;
+                cartCountElement.textContent = cartCount;
+                cartCountElement.classList.add('pulse');
+                
+                // Button feedback
+                this.textContent = 'Added!';
+                this.style.backgroundColor = '#4CAF50';
+                this.style.borderColor = '#4CAF50';
+                
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                    this.style.backgroundColor = '';
+                    this.style.borderColor = '';
+                }, 2000);
+                
+                // Remove pulse animation after it completes
+                setTimeout(() => {
+                    cartCountElement.classList.remove('pulse');
+                }, 1000);
+                
+                console.log(`Added ${product} to cart`);
+            });
+        });
+        
+        // Tab functionality
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // In a real implementation, this would filter products
+                console.log(`Filtering by: ${this.getAttribute('data-filter')}`);
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if(elementTop < window.innerHeight - elementVisible) {
+                    element.style.animationPlayState = 'running';
+                }
+            });
+        };
+        
+        // Set initial state
+        fadeElements.forEach(element => {
+            element.style.animationPlayState = 'paused';
+        });
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        fadeInOnScroll(); // Run once on load
+        
+        // Navbar background on scroll
+        const navbar = document.querySelector('.premium-nav');
+        
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.backdropFilter = 'blur(30px)';
+            } else {
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.92)';
+                navbar.style.backdropFilter = 'blur(20px)';
+            }
+        });
+        
+        // Product card hover effects enhancement
+        const productCards = document.querySelectorAll('.product-card');
+        
+        productCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const badge = this.querySelector('.product-badge');
+                if(badge) {
+                    badge.style.transform = 'scale(1.05)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const badge = this.querySelector('.product-badge');
+                if(badge) {
+                    badge.style.transform = 'scale(1)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
